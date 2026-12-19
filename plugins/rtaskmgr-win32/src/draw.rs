@@ -435,7 +435,7 @@ impl App {
         let buttons = [
             (lay.run_ok, t!("ОК", "OK", ja: "OK", pt: "OK", zh: "确定"), Hit::RunOk, true),
             (lay.run_cancel, t!("Отмена", "Cancel", ja: "キャンセル", pt: "Cancelar", zh: "取消", es: "Cancelar", de: "Abbrechen", fr: "Annuler", tr: "İptal", tw: "取消"), Hit::RunCancel, false),
-            (lay.run_browse, t!("Обзор…", "Browse…", ja: "参照…", pt: "Procurar…", zh: "浏览…"), Hit::RunBrowse, false),
+            (lay.run_browse, t!("Обзор…", "Browse…", ja: "参照…", pt: "Procurar…", zh: "浏览…", tw: "瀏覽…"), Hit::RunBrowse, false),
         ];
         for (r, label, hit, primary) in buttons {
             let hov = ui.hit == hit;
@@ -572,11 +572,11 @@ pub struct PerfItem<'a> {
 }
 
 fn gb(b: u64) -> String {
-    tf!("{} ГБ", "{} GB", ja: "{} GB", pt: "{} GB", zh: "{} GB", fr: "{} Go", dec(b as f64 / 1_073_741_824.0, 1))
+    tf!("{} ГБ", "{} GB", ja: "{} GB", pt: "{} GB", zh: "{} GB", fr: "{} Go", tw: "{} GB", dec(b as f64 / 1_073_741_824.0, 1))
 }
 
 fn mb_cache(b: u64) -> String {
-    if b >= 1 << 20 { tf!("{} МБ", "{} MB", ja: "{} MB", pt: "{} MB", zh: "{} MB", fr: "{} Mo", dec(b as f64 / 1_048_576.0, 1)) } else { tf!("{} КБ", "{} KB", ja: "{} KB", pt: "{} KB", zh: "{} KB", fr: "{} Ko", b >> 10) }
+    if b >= 1 << 20 { tf!("{} МБ", "{} MB", ja: "{} MB", pt: "{} MB", zh: "{} MB", fr: "{} Mo", tw: "{} MB", dec(b as f64 / 1_048_576.0, 1)) } else { tf!("{} КБ", "{} KB", ja: "{} KB", pt: "{} KB", zh: "{} KB", fr: "{} Ko", tw: "{} KB", b >> 10) }
 }
 
 /// A network rate as Windows' Task Manager writes it: Kbps below 1000, then Mbps, then Gbps. "530544 Kbps" on a gigabit
@@ -585,9 +585,9 @@ fn rate(kbps: f32) -> String {
     let (v, k) = if kbps >= 1e6 { (kbps / 1e6, 2) } else if kbps >= 1e3 { (kbps / 1e3, 1) } else { (kbps, 0) };
     let n = if k == 0 && v < 1.0 { "0".to_string() } else { dec(v as f64, if v < 100.0 { 1 } else { 0 }) };
     match k {
-        0 => tf!("{} Кбит/с", "{} Kbps", ja: "{} Kbps", pt: "{} Kbps", zh: "{} Kbps", de: "{} Kbit/s", n),
-        1 => tf!("{} Мбит/с", "{} Mbps", ja: "{} Mbps", pt: "{} Mbps", zh: "{} Mbps", de: "{} Mbit/s", fr: "{} Mbit/s", n),
-        _ => tf!("{} Гбит/с", "{} Gbps", ja: "{} Gbps", pt: "{} Gbps", zh: "{} Gbps", de: "{} Gbit/s", fr: "{} Gbit/s", n),
+        0 => tf!("{} Кбит/с", "{} Kbps", ja: "{} Kbps", pt: "{} Kbps", zh: "{} Kbps", de: "{} Kbit/s", tw: "{} Kbps", n),
+        1 => tf!("{} Мбит/с", "{} Mbps", ja: "{} Mbps", pt: "{} Mbps", zh: "{} Mbps", de: "{} Mbit/s", fr: "{} Mbit/s", tw: "{} Mbps", n),
+        _ => tf!("{} Гбит/с", "{} Gbps", ja: "{} Gbps", pt: "{} Gbps", zh: "{} Gbps", de: "{} Gbit/s", fr: "{} Gbit/s", tw: "{} Gbps", n),
     }
 }
 
@@ -616,7 +616,7 @@ pub fn perf_items(d: &Data) -> Vec<PerfItem<'_>> {
     let used = d.sys.used_memory();
     let cpu_brand = d.sys.cpus().first().map_or(String::new(), |c| c.brand().to_string());
     let m = &d.meminfo;
-    let ms = |x: f64| tf!("{} МБ/с", "{} MB/s", ja: "{} MB/秒", pt: "{} MB/s", zh: "{} MB/s", fr: "{} Mo/s", tr: "{} MB/sn", dec(x / 1_048_576.0, 1));
+    let ms = |x: f64| tf!("{} МБ/с", "{} MB/s", ja: "{} MB/秒", pt: "{} MB/s", zh: "{} MB/s", fr: "{} Mo/s", tr: "{} MB/sn", tw: "{} MB/秒", dec(x / 1_048_576.0, 1));
     let gspec = |label: &str, right: &str, q, color, ymax| GraphSpec { label: label.into(), right: right.into(), series: vec![(q, color)], ymax };
     let kinds = perf_kinds(d);
     let mut v = vec![];

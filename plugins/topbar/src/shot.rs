@@ -212,9 +212,9 @@ pub(crate) unsafe fn upload_notice(bar: HWND) {
     let msg = match result {
         Ok(link) => {
             hist::set_text(bar, &link);
-            tf!("Загружено, ссылка в буфере обмена:\n{link}", "Uploaded, the link is on the clipboard:\n{link}")
+            tf!("Загружено, ссылка в буфере обмена:\n{link}", "Uploaded, the link is on the clipboard:\n{link}", tw: "已上傳，連結已複製至剪貼簿：\n{link}")
         }
-        Err(e) => tf!("Не удалось загрузить скриншот:\n{e}", "Could not upload the screenshot:\n{e}"),
+        Err(e) => tf!("Не удалось загрузить скриншот:\n{e}", "Could not upload the screenshot:\n{e}", tw: "無法上傳螢幕擷取畫面：\n{e}"),
     };
     say(bar, msg);
 }
@@ -258,7 +258,7 @@ thread_local! {
 unsafe fn notice(bar: HWND, path: &str, plain: String) {
     let file = PathBuf::from(path);
     let can = !path.is_empty() && file.is_file();
-    let msg = if can { plain + "\n" + t!("Нажмите, чтобы изменить", "Click to edit") } else { plain };
+    let msg = if can { plain + "\n" + t!("Нажмите, чтобы изменить", "Click to edit", tw: "按一下以編輯") } else { plain };
     forget_notice();
     hide_tip(bar);
     if show_tip(msg, GetSystemMetrics(SM_CXSCREEN) / 2) {

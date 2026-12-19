@@ -163,7 +163,7 @@ pub(super) fn quick_menu(h: HWND, paths: &[PathBuf], extra: &[(u32, &str)], at: 
         if single {
             add(MENU_PROPERTIES, "\u{E946}", t!("Свойства", "Properties", ja: "プロパティ", pt: "Propriedades", zh: "属性", es: "Propiedades", de: "Eigenschaften", fr: "Propriétés", tr: "Özellikler", tw: "內容"));
         }
-        add(MENU_MORE, "\u{E712}", t!("Дополнительные параметры", "Show more options", pt: "Mostrar mais opções", zh: "显示更多选项", es: "Mostrar más opciones", de: "Weitere Optionen anzeigen", fr: "Afficher plus d’options"));
+        add(MENU_MORE, "\u{E712}", t!("Дополнительные параметры", "Show more options", pt: "Mostrar mais opções", zh: "显示更多选项", es: "Mostrar más opciones", de: "Weitere Optionen anzeigen", fr: "Afficher plus d’options", tw: "顯示其他選項"));
         menu::track_at(h, m, at) as u32
     }
 }
@@ -264,7 +264,7 @@ pub(super) fn move_pin(h: HWND, path: &Path, to: usize) {
 /// After a change of the Quick access list: this pane and every other window show the new list, or the error.
 fn pins_saved(h: HWND, saved: std::io::Result<()>) {
     if let Err(e) = saved {
-        warn(h, &tf!("Не удалось сохранить быстрый доступ: {}", "Couldn't save Quick access: {}", ja: "クイック アクセスを保存できませんでした: {}", pt: "Não foi possível salvar o Acesso rápido: {}", zh: "无法保存快速访问：{}", e));
+        warn(h, &tf!("Не удалось сохранить быстрый доступ: {}", "Couldn't save Quick access: {}", ja: "クイック アクセスを保存できませんでした: {}", pt: "Não foi possível salvar o Acesso rápido: {}", zh: "无法保存快速访问：{}", tw: "無法儲存快速存取：{}", e));
         return;
     }
     ui::nav_refresh_pins();

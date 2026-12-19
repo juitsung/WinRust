@@ -370,10 +370,10 @@ unsafe fn title(ui: &Ui, t: &str, sub: &str) {
 /// A section's caption on the custom page.
 fn group_name(g: u8) -> &'static str {
     match g {
-        SHELL => t!("Оболочка: панель задач и Проводник", "Shell: the taskbar and Explorer", ja: "シェル: タスクバーとエクスプローラー", pt: "Shell: barra de tarefas e Explorer", zh: "外壳：任务栏和资源管理器"),
-        REPLACE => t!("Замены программ Windows", "Replacements for Windows programs", ja: "Windows プログラムの置き換え", pt: "Substitutos de programas do Windows", zh: "替换 Windows 程序"),
-        APPS => t!("Программы, которые ничего не меняют в Windows", "Apps that change nothing in Windows", ja: "Windows を何も変更しないアプリ", pt: "Apps que não mudam nada no Windows", zh: "不更改 Windows 的程序"),
-        _ => t!("Очистка Windows: только по вашему выбору", "Windows clean-up: only when you choose", ja: "Windows のクリーンアップ: 選択したときのみ", pt: "Limpeza do Windows: só quando você escolher", zh: "Windows 清理：仅在手动选择时"),
+        SHELL => t!("Оболочка: панель задач и Проводник", "Shell: the taskbar and Explorer", ja: "シェル: タスクバーとエクスプローラー", pt: "Shell: barra de tarefas e Explorer", zh: "外壳：任务栏和资源管理器", tw: "外殼：工作列與檔案總管"),
+        REPLACE => t!("Замены программ Windows", "Replacements for Windows programs", ja: "Windows プログラムの置き換え", pt: "Substitutos de programas do Windows", zh: "替换 Windows 程序", tw: "取代 Windows 程式"),
+        APPS => t!("Программы, которые ничего не меняют в Windows", "Apps that change nothing in Windows", ja: "Windows を何も変更しないアプリ", pt: "Apps que não mudam nada no Windows", zh: "不更改 Windows 的程序", tw: "不變更 Windows 的程式"),
+        _ => t!("Очистка Windows: только по вашему выбору", "Windows clean-up: only when you choose", ja: "Windows のクリーンアップ: 選択したときのみ", pt: "Limpeza do Windows: só quando você escolher", zh: "Windows 清理：仅在手动选择时", tw: "Windows 清理：僅在您選擇時執行"),
     }
 }
 
@@ -488,16 +488,16 @@ pub(crate) unsafe fn paint(hwnd: HWND) {
             let (adds, all_there) = safe_steps();
             let cards = [
                 (
-                    t!("Рекомендуемая", "Recommended", ja: "推奨", pt: "Recomendada", zh: "推荐"),
+                    t!("Рекомендуемая", "Recommended", ja: "推奨", pt: "Recomendada", zh: "推荐", tw: "建議選項"),
                     if all_there {
-                        t!("Анализ диска, просмотр фото и параметры уже стоят. Остальное выбирается ниже.", "Disk analysis, the photo viewer and Settings are already installed. Pick anything else below.", ja: "ディスク分析、フォト ビューアー、設定はインストール済みです。ほかのものは下で選べます。", pt: "Análise de disco, visualizador de fotos e Configurações já estão instalados. Escolha o resto abaixo.", zh: "磁盘分析、图片查看器和设置都已安装。其他组件请在下方选择。").to_string()
+                        t!("Анализ диска, просмотр фото и параметры уже стоят. Остальное выбирается ниже.", "Disk analysis, the photo viewer and Settings are already installed. Pick anything else below.", ja: "ディスク分析、フォト ビューアー、設定はインストール済みです。ほかのものは下で選べます。", pt: "Análise de disco, visualizador de fotos e Configurações já estão instalados. Escolha o resto abaixo.", zh: "磁盘分析、图片查看器和设置都已安装。其他组件请在下方选择。", tw: "磁碟分析、相片檢視器與設定已安裝。其他元件請在下方選擇。").to_string()
                     } else {
-                        tf!("Установит: {}. Ничего в Windows не заменяется и не удаляется.", "Installs {}. Nothing in Windows is replaced or removed.", ja: "インストールするもの: {}。Windows のものは何も置き換えず、削除もしません。", pt: "Instala: {}. Nada no Windows é substituído ou removido.", zh: "将安装：{}。不替换也不删除 Windows 的任何东西。", names(&adds))
+                        tf!("Установит: {}. Ничего в Windows не заменяется и не удаляется.", "Installs {}. Nothing in Windows is replaced or removed.", ja: "インストールするもの: {}。Windows のものは何も置き換えず、削除もしません。", pt: "Instala: {}. Nada no Windows é substituído ou removido.", zh: "将安装：{}。不替换也不删除 Windows 的任何东西。", tw: "將會安裝：{}。不會取代或移除任何 Windows 項目。", names(&adds))
                     },
                 ),
                 (
-                    t!("Выбрать самому", "Choose yourself", ja: "自分で選ぶ", pt: "Escolher você mesmo", zh: "自己选择"),
-                    t!("Панель задач, замена Проводника, поиск, диспетчер задач, очистка Windows. Здесь же удаляется установленное.", "The taskbar, the Explorer replacement, search, Task Manager, the Windows clean-up. Installed components are removed here too.", ja: "タスクバー、エクスプローラーの置き換え、検索、タスク マネージャー、Windows のクリーンアップ。インストール済みのものの削除もここで行います。", pt: "Barra de tarefas, substituição do Explorer, pesquisa, Gerenciador de Tarefas, limpeza do Windows. Os componentes instalados também são removidos aqui.", zh: "任务栏、替换资源管理器、搜索、任务管理器、Windows 清理。已安装的组件也在这里移除。").to_string(),
+                    t!("Выбрать самому", "Choose yourself", ja: "自分で選ぶ", pt: "Escolher você mesmo", zh: "自己选择", tw: "自行選擇"),
+                    t!("Панель задач, замена Проводника, поиск, диспетчер задач, очистка Windows. Здесь же удаляется установленное.", "The taskbar, the Explorer replacement, search, Task Manager, the Windows clean-up. Installed components are removed here too.", ja: "タスクバー、エクスプローラーの置き換え、検索、タスク マネージャー、Windows のクリーンアップ。インストール済みのものの削除もここで行います。", pt: "Barra de tarefas, substituição do Explorer, pesquisa, Gerenciador de Tarefas, limpeza do Windows. Os componentes instalados também são removidos aqui.", zh: "任务栏、替换资源管理器、搜索、任务管理器、Windows 清理。已安装的组件也在这里移除。", tw: "工作列、取代檔案總管、搜尋、工作管理員與 Windows 清理。已安裝的元件也可在此解除安裝。").to_string(),
                 ),
             ];
             for (k, (&id, (head, text))) in MODE_CARDS.iter().zip(&cards).enumerate() {
@@ -1005,9 +1005,9 @@ pub(crate) unsafe fn click(hwnd: HWND, id: usize) {
         }
         (1, ID_MAIN) if UPD_ONLY.get() => {
             ask(hwnd, Dialog {
-                title: t!("Обновить выбранные?", "Update the selected?", ja: "選択したものを更新しますか?", pt: "Atualizar os selecionados?", zh: "更新所选项目？").into(),
-                text: tf!("Будут обновлены из этой версии установщика: {}. Остальные компоненты не трогаются, настройки сохраняются.", "Updated from this installer: {}. The other components are left alone, settings are kept.", ja: "このインストーラーから更新: {}。他のコンポーネントは変更されず、設定は保持されます。", pt: "Atualizados a partir deste instalador: {}. Os outros componentes ficam como estão, as configurações são mantidas.", zh: "将用此安装程序更新：{}。其他组件保持不变，设置会保留。", names(&picked())),
-                ok: t!("Обновить", "Update", ja: "更新", pt: "Atualizar", zh: "更新").into(),
+                title: t!("Обновить выбранные?", "Update the selected?", ja: "選択したものを更新しますか?", pt: "Atualizar os selecionados?", zh: "更新所选项目？", tw: "是否更新所選項目？").into(),
+                text: tf!("Будут обновлены из этой версии установщика: {}. Остальные компоненты не трогаются, настройки сохраняются.", "Updated from this installer: {}. The other components are left alone, settings are kept.", ja: "このインストーラーから更新: {}。他のコンポーネントは変更されず、設定は保持されます。", pt: "Atualizados a partir deste instalador: {}. Os outros componentes ficam como estão, as configurações são mantidas.", zh: "将用此安装程序更新：{}。其他组件保持不变，设置会保留。", tw: "將從此安裝程式更新：{}。其他元件維持不變，並保留現有設定。", names(&picked())),
+                ok: t!("Обновить", "Update", ja: "更新", pt: "Atualizar", zh: "更新", tw: "更新").into(),
                 danger: false,
                 act: Act::UpdatePicked,
             })

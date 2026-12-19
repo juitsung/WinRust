@@ -133,7 +133,7 @@ fn wt_redirect() -> Result<(), String> {
     for name in WT_REPLACES {
         let key = ifeo(name);
         if reg_str(&key, "Debugger").is_some() && !wt_redirected(&key) {
-            soft(name, Err(tf!("уже заменён другой программой, не трогаю", "already replaced by another program, left alone")));
+            soft(name, Err(tf!("уже заменён другой программой, не трогаю", "already replaced by another program, left alone", tw: "已被其他程式取代，保留原狀")));
             continue;
         }
         // Windows 11 filters notepad.exe to its Store app, which skips the Debugger above

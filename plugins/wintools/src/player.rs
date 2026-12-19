@@ -127,7 +127,7 @@ fn open(h: HWND, p: PathBuf) {
     let at = LIST.with_borrow(|l| l.iter().position(|f| f == &p));
     send(item(PLAYLIST), LB_SETCURSEL, at.unwrap_or(usize::MAX), 0);
     load_subs(&p.with_extension("srt"));
-    set_text(h, &format!("{} — {}", p.file_name().unwrap_or_default().to_string_lossy(), t!("Плеер", "Player")));
+    set_text(h, &format!("{} — {}", p.file_name().unwrap_or_default().to_string_lossy(), t!("Плеер", "Player", tw: "播放器")));
     WAIT.set(1);
     FILE.set(Some(p));
 }
@@ -171,7 +171,7 @@ fn open_all(h: HWND, mut files: Vec<PathBuf>) {
         files = read_text(&files[0]).map(|t| m3u(&t, &dir)).unwrap_or_default();
         files.retain(|f| is_media(f));
         if files.is_empty() {
-            return info(h, t!("В списке нет файлов", "The list has no files"));
+            return info(h, t!("В списке нет файлов", "The list has no files", tw: "播放清單中沒有檔案"));
         }
     } else if files.len() < 2 {
         set_list(vec![]);
@@ -303,7 +303,7 @@ fn tick(h: HWND) {
             WAIT.set(WAIT.get() + 1);
             if WAIT.get() > 20 {
                 WAIT.set(0);
-                info(h, &tf!("Не получается воспроизвести этот файл (нет кодека?)", "This file cannot be played (missing codec?)"));
+                info(h, &tf!("Не получается воспроизвести этот файл (нет кодека?)", "This file cannot be played (missing codec?)", tw: "無法播放此檔案（是否缺少轉碼器？）"));
             }
         }
     } else if len > 0 && pos >= len - TICKS / 4 && state(&p) == MFP_MEDIAPLAYER_STATE_STOPPED {
@@ -328,7 +328,7 @@ unsafe extern "system" fn proc(h: HWND, msg: u32, wp: WPARAM, lp: LPARAM) -> LRE
             let video = ctl(h, "STATIC", "", 0x4 | 0x100 /* SS_BLACKRECT | SS_NOTIFY */, 0, 1);
             let seek = ctl(h, "msctls_trackbar32", "", TBS_NOTICKS, 0, 2);
             send(seek, TBM_SETRANGEMAX, 1, 1000);
-            let open = ctl(h, "BUTTON", t!("Открыть…", "Open…"), 0, 0, 3);
+            let open = ctl(h, "BUTTON", t!("Открыть…", "Open…", tw: "開啟…"), 0, 0, 3);
             let prev = ctl(h, "BUTTON", "⏮", 0, 0, 4);
             let play = ctl(h, "BUTTON", "▶", 0, 0, 5);
             let next = ctl(h, "BUTTON", "⏭", 0, 0, 6);
@@ -341,10 +341,10 @@ unsafe extern "system" fn proc(h: HWND, msg: u32, wp: WPARAM, lp: LPARAM) -> LRE
             let sub = ctl(h, "STATIC", "", 1 /* SS_CENTER */ | 0x80 /* SS_NOPREFIX */, 0, SUBTITLE);
             send(sub, WM_SETFONT, font("Segoe UI", 16) as usize, 1);
             menu(h, &[
-                (t!("Файл", "File"), &[(3, t!("Открыть…\tCtrl+O", "Open…\tCtrl+O")), (20, t!("Сохранить список…", "Save playlist…"))]),
-                (t!("Вид", "View"), &[(21, t!("Во весь экран\tF11", "Full screen\tF11")), (22, t!("Список воспроизведения\tL", "Playlist\tL"))]),
-                (t!("Скорость", "Speed"), &[(30, "0.5×"), (31, "0.75×"), (32, "1×"), (33, "1.25×"), (34, "1.5×"), (35, "2×")]),
-                (t!("Субтитры", "Subtitles"), &[(23, t!("Загрузить .srt…", "Load .srt…")), (24, t!("Выключить", "Off"))]),
+                (t!("Файл", "File", tw: "檔案"), &[(3, t!("Открыть…\tCtrl+O", "Open…\tCtrl+O", tw: "開啟…\tCtrl+O")), (20, t!("Сохранить список…", "Save playlist…", tw: "儲存播放清單…"))]),
+                (t!("Вид", "View", tw: "檢視"), &[(21, t!("Во весь экран\tF11", "Full screen\tF11", tw: "全螢幕\tF11")), (22, t!("Список воспроизведения\tL", "Playlist\tL", tw: "播放清單\tL"))]),
+                (t!("Скорость", "Speed", tw: "速度"), &[(30, "0.5×"), (31, "0.75×"), (32, "1×"), (33, "1.25×"), (34, "1.5×"), (35, "2×")]),
+                (t!("Субтитры", "Subtitles", tw: "字幕"), &[(23, t!("Загрузить .srt…", "Load .srt…", tw: "載入 .srt…")), (24, t!("Выключить", "Off", tw: "關閉"))]),
             ]);
             unsafe {
                 DragAcceptFiles(h, 1);
@@ -394,7 +394,7 @@ unsafe extern "system" fn proc(h: HWND, msg: u32, wp: WPARAM, lp: LPARAM) -> LRE
                 if let Some(p) = open_file(h, "*.srt|*.srt|") {
                     load_subs(&p);
                     if SUBS.with_borrow(Vec::is_empty) {
-                        info(h, t!("В файле нет субтитров", "No subtitles in that file"));
+                        info(h, t!("В файле нет субтитров", "No subtitles in that file", tw: "檔案中沒有字幕"));
                     }
                 }
             }
@@ -432,7 +432,7 @@ pub fn run(path: Option<PathBuf>) {
     unsafe {
         let _ = CoInitializeEx(None, COINIT_APARTMENTTHREADED);
     }
-    let h = window("wintools-player", t!("Плеер", "Player"), 720, 480, proc, MAIN, 0);
+    let h = window("wintools-player", t!("Плеер", "Player", tw: "播放器"), 720, 480, proc, MAIN, 0);
     if let Some(p) = path {
         open_all(h, vec![p]);
     }

@@ -246,35 +246,35 @@ unsafe fn shot_rows() -> Vec<Row> {
         }).hint(key),
         toggle(t!("PrtSc и при запущенном Проводнике", "PrtSc under Explorer too", ja: "エクスプローラー起動中も PrtSc", pt: "PrtSc também com o Explorer", zh: "资源管理器运行时也接管 PrtSc"), !on(Opt::ShotAlways), || flip(Opt::ShotAlways)),
         toggle(t!("Клавиша снимка выбирает область", "The key captures a region", ja: "PrtSc で範囲を切り取る", pt: "PrtSc captura uma região", zh: "PrtSc 截取所选区域", es: "ImprPant captura una región", de: "PrtSc erfasst einen Bereich", fr: "PrtSc capture une zone", tr: "PrtSc bir bölgeyi yakalar", tw: "按 PrtSc 擷取選取區域", ko: "PrtSc 키로 선택 영역 캡처"), crate::prtsc_region(), || crate::set_opt(Opt::PrtScRegion, if crate::prtsc_region() { 2 } else { 1 })).hint(t!("Кнопка острова тоже", "Island button too", ja: "アイランドのボタンも", pt: "Botão da ilha também", zh: "岛按钮也适用", es: "También el botón de la isla", de: "Auch die Insel-Schaltfläche", fr: "Aussi le bouton de l’île", tr: "Ada düğmesi de", tw: "島嶼按鈕也適用", ko: "아일랜드 버튼도")),
-        head(t!("Куда сохранять", "Where it goes", ja: "保存先", pt: "Destino", zh: "保存位置")),
-        toggle(t!("В буфер обмена", "To the clipboard", ja: "クリップボードへ", pt: "Para a área de transferência", zh: "复制到剪贴板"), on(Opt::ShotNoClip), || {
+        head(t!("Куда сохранять", "Where it goes", ja: "保存先", pt: "Destino", zh: "保存位置", tw: "儲存位置")),
+        toggle(t!("В буфер обмена", "To the clipboard", ja: "クリップボードへ", pt: "Para a área de transferência", zh: "复制到剪贴板", tw: "複製至剪貼簿"), on(Opt::ShotNoClip), || {
             flip(Opt::ShotNoClip);
             if crate::opt(Opt::ShotNoClip) != 0 {
                 crate::set_opt(Opt::ShotNoFile, 0); // a screenshot has to go somewhere
             }
         }),
-        toggle(t!("В файл", "To a file", ja: "ファイルへ", pt: "Para um arquivo", zh: "保存为文件"), on(Opt::ShotNoFile), || {
+        toggle(t!("В файл", "To a file", ja: "ファイルへ", pt: "Para um arquivo", zh: "保存为文件", tw: "儲存為檔案"), on(Opt::ShotNoFile), || {
             flip(Opt::ShotNoFile);
             if crate::opt(Opt::ShotNoFile) != 0 {
                 crate::set_opt(Opt::ShotNoClip, 0);
             }
         }),
-        Row::new(t!("Папка", "Folder", ja: "フォルダー", pt: "Pasta", zh: "文件夹"), Kind::Action, |_| {
+        Row::new(t!("Папка", "Folder", ja: "フォルダー", pt: "Pasta", zh: "文件夹", tw: "資料夾"), Kind::Action, |_| {
             if let Some(path) = pick_folder(WIN.get()) {
                 let _ = std::fs::write(shot::cfg_file(), shotcfg::with_line(&shot_text(), "folder", &path));
             }
         }).hint(shot::folder(&c).to_string_lossy()),
-        Row::new(t!("Шаблон имени и загрузка (текстовый файл)", "Name template and upload (text file)", ja: "ファイル名とアップロード (テキスト)", pt: "Nome do arquivo e envio (arquivo de texto)", zh: "文件名模板与上传（文本文件）"), Kind::Action, |_| edit_shot_file()).hint(if c.name.is_empty() { shotcfg::DEFAULT_NAME.to_string() } else { c.name.clone() }),
-        head(t!("Формат", "Format", ja: "形式", pt: "Formato", zh: "格式")),
-        choice(t!("Формат файла", "File format", ja: "ファイル形式", pt: "Formato do arquivo", zh: "文件格式"), &[(0, "PNG".to_string()), (1, "JPG".to_string()), (2, "WEBP".to_string())], crate::opt(Opt::ShotFormat), |f| crate::set_opt(Opt::ShotFormat, f)),
+        Row::new(t!("Шаблон имени и загрузка (текстовый файл)", "Name template and upload (text file)", ja: "ファイル名とアップロード (テキスト)", pt: "Nome do arquivo e envio (arquivo de texto)", zh: "文件名模板与上传（文本文件）", tw: "檔名範本與上傳（文字檔）"), Kind::Action, |_| edit_shot_file()).hint(if c.name.is_empty() { shotcfg::DEFAULT_NAME.to_string() } else { c.name.clone() }),
+        head(t!("Формат", "Format", ja: "形式", pt: "Formato", zh: "格式", tw: "格式")),
+        choice(t!("Формат файла", "File format", ja: "ファイル形式", pt: "Formato do arquivo", zh: "文件格式", tw: "檔案格式"), &[(0, "PNG".to_string()), (1, "JPG".to_string()), (2, "WEBP".to_string())], crate::opt(Opt::ShotFormat), |f| crate::set_opt(Opt::ShotFormat, f)),
     ];
     if crate::opt(Opt::ShotFormat) == 1 {
         let q: Vec<_> = [60u32, 75, 85, 90, 95, 100].into_iter().map(|q| (q, q.to_string())).collect();
-        v.push(choice(t!("Качество JPG", "JPG quality", ja: "JPG の品質", pt: "Qualidade do JPG", zh: "JPG 质量"), &q, match crate::opt(Opt::ShotQuality) { 0 => 90, q => q }, |q| crate::set_opt(Opt::ShotQuality, q)));
+        v.push(choice(t!("Качество JPG", "JPG quality", ja: "JPG の品質", pt: "Qualidade do JPG", zh: "JPG 质量", tw: "JPG 品質"), &q, match crate::opt(Opt::ShotQuality) { 0 => 90, q => q }, |q| crate::set_opt(Opt::ShotQuality, q)));
     }
-    v.push(head(t!("Загрузка на сервер", "Upload", ja: "アップロード", pt: "Envio", zh: "上传")));
-    let url = if c.url.is_empty() { t!("Адрес не задан (в текстовом файле)", "No address yet (in the text file)", ja: "URL 未設定 (テキストファイル)", pt: "Sem endereço (no arquivo de texto)", zh: "未设置网址（见文本文件）").to_string() } else { c.url.split("://").nth(1).and_then(|r| r.split('/').next()).unwrap_or("").to_string() };
-    v.push(toggle(t!("Загружать каждый снимок", "Upload every screenshot", ja: "撮影のたびにアップロード", pt: "Enviar cada captura", zh: "每次截图后上传"), !on(Opt::ShotUpload), || flip(Opt::ShotUpload)).hint(url));
+    v.push(head(t!("Загрузка на сервер", "Upload", ja: "アップロード", pt: "Envio", zh: "上传", tw: "上傳")));
+    let url = if c.url.is_empty() { t!("Адрес не задан (в текстовом файле)", "No address yet (in the text file)", ja: "URL 未設定 (テキストファイル)", pt: "Sem endereço (no arquivo de texto)", zh: "未设置网址（见文本文件）", tw: "尚未設定網址（請於文字檔中設定）").to_string() } else { c.url.split("://").nth(1).and_then(|r| r.split('/').next()).unwrap_or("").to_string() };
+    v.push(toggle(t!("Загружать каждый снимок", "Upload every screenshot", ja: "撮影のたびにアップロード", pt: "Enviar cada captura", zh: "每次截图后上传", tw: "每次擷取後自動上傳"), !on(Opt::ShotUpload), || flip(Opt::ShotUpload)).hint(url));
     v
 }
 
@@ -337,11 +337,11 @@ unsafe fn rows(s: usize) -> Vec<Row> {
             // Follow Windows: one saved look for the light app mode, one for the dark; a click takes the next one
             if !list.is_empty() {
                 let names = st::windows_looks();
-                v.push(head(t!("Как в Windows", "Follow Windows", ja: "Windows に合わせる", pt: "Seguir o Windows", zh: "跟随 Windows")));
+                v.push(head(t!("Как в Windows", "Follow Windows", ja: "Windows に合わせる", pt: "Seguir o Windows", zh: "跟随 Windows", tw: "跟隨 Windows")));
                 for light in [true, false] {
-                    let label = if light { t!("Светлый", "Light", ja: "ライト", pt: "Claro", zh: "浅色") } else { t!("Тёмный", "Dark", ja: "ダーク", pt: "Escuro", zh: "深色") };
+                    let label = if light { t!("Светлый", "Light", ja: "ライト", pt: "Claro", zh: "浅色", tw: "淺色") } else { t!("Тёмный", "Dark", ja: "ダーク", pt: "Escuro", zh: "深色", tw: "深色") };
                     let cur = if light { &names.light } else { &names.dark };
-                    let hint = if cur.is_empty() { t!("Выбрать…", "Choose…", ja: "選択…", pt: "Escolher…", zh: "选择…").to_string() } else { cur.clone() };
+                    let hint = if cur.is_empty() { t!("Выбрать…", "Choose…", ja: "選択…", pt: "Escolher…", zh: "选择…", tw: "選擇…").to_string() } else { cur.clone() };
                     v.push(Row::new(label, Kind::Action, move |_| {
                         let list = st::themes();
                         let mut names = st::windows_looks();
@@ -355,7 +355,7 @@ unsafe fn rows(s: usize) -> Vec<Row> {
                     }).hint(hint));
                 }
                 if names != st::WindowsLooks::default() {
-                    v.push(Row::new(t!("Использовать постоянный вид", "Use the fixed look", ja: "固定の外観を使う", pt: "Usar aparência fixa", zh: "恢复固定外观"), Kind::Action, |_| {
+                    v.push(Row::new(t!("Использовать постоянный вид", "Use the fixed look", ja: "固定の外観を使う", pt: "Usar aparência fixa", zh: "恢复固定外观", tw: "使用固定外觀"), Kind::Action, |_| {
                         let _ = st::set_windows_looks(&Default::default());
                         relook(true);
                     }));
@@ -425,18 +425,18 @@ unsafe fn rows(s: usize) -> Vec<Row> {
                     reload_icons();
                     relook(false);
                 }),
-                choice(t!("Значки программ", "App icons", ja: "アプリのアイコン", pt: "Ícones dos aplicativos", zh: "应用图标"), &app_icons, crate::opt(Opt::AppIconPx), |v| {
+                choice(t!("Значки программ", "App icons", ja: "アプリのアイコン", pt: "Ícones dos aplicativos", zh: "应用图标", tw: "應用程式圖示"), &app_icons, crate::opt(Opt::AppIconPx), |v| {
                     crate::set_opt(Opt::AppIconPx, v);
                     reload_icons(); // loaded again at exactly the new size: a stretched icon blurs
                     refresh_buttons();
                     second::invalidate();
                     relook(false);
                 }),
-                choice(t!("Метка запущенной программы", "Running app mark", ja: "実行中のアプリの印", pt: "Marca de app em execução", zh: "运行中应用的标记"), &[
-                    (0, t!("Полоска", "Pill", ja: "ピル", pt: "Pílula", zh: "短条").to_string()),
-                    (1, t!("Точка", "Dot", ja: "ドット", pt: "Ponto", zh: "圆点").to_string()),
-                    (2, t!("Широкая", "Wide", ja: "ワイド", pt: "Larga", zh: "长条").to_string()),
-                    (3, t!("Нет", "None", ja: "なし", pt: "Nenhuma", zh: "无").to_string()),
+                choice(t!("Метка запущенной программы", "Running app mark", ja: "実行中のアプリの印", pt: "Marca de app em execução", zh: "运行中应用的标记", tw: "執行中程式標記"), &[
+                    (0, t!("Полоска", "Pill", ja: "ピル", pt: "Pílula", zh: "短条", tw: "膠囊條").to_string()),
+                    (1, t!("Точка", "Dot", ja: "ドット", pt: "Ponto", zh: "圆点", tw: "圓點").to_string()),
+                    (2, t!("Широкая", "Wide", ja: "ワイド", pt: "Larga", zh: "长条", tw: "長條").to_string()),
+                    (3, t!("Нет", "None", ja: "なし", pt: "Nenhuma", zh: "无", tw: "無").to_string()),
                 ], crate::opt(Opt::IndicatorStyle), |v| {
                     crate::set_opt(Opt::IndicatorStyle, v);
                     second::invalidate();
@@ -448,7 +448,7 @@ unsafe fn rows(s: usize) -> Vec<Row> {
                 }),
             ];
             if st::autohide() && !matches!(st::style(), Style::Dock | Style::Mac) {
-                rows.push(toggle(t!("Floating bar", "Floating bar", ja: "フローティングバー", pt: "Barra flutuante", zh: "悬浮任务栏", fr: "Barre flottante"), st::floating(), || {
+                rows.push(toggle(t!("Floating bar", "Floating bar", ja: "フローティングバー", pt: "Barra flutuante", zh: "悬浮任务栏", fr: "Barre flottante", tw: "懸浮工作列"), st::floating(), || {
                     st::set_floating(!st::floating());
                     relook(true);
                 }));
@@ -549,23 +549,23 @@ unsafe fn rows(s: usize) -> Vec<Row> {
             ]
         }
         5 => {
-            let shapes = [(0u32, t!("Остров (парит)", "Island (floating)", ja: "アイランド (浮遊)", pt: "Ilha (flutuante)", zh: "岛（悬浮）").to_string()), (1, t!("Вырез (у края)", "Notch (on the edge)", ja: "ノッチ (端に接する)", pt: "Entalhe (na borda)", zh: "刘海（贴边）").to_string())];
-            let rests = [(0u32, t!("Тонкая черта", "A tiny line").to_string()), (1, t!("Ничего", "Nothing").to_string()), (2, t!("Часы", "The clock").to_string())];
+            let shapes = [(0u32, t!("Остров (парит)", "Island (floating)", ja: "アイランド (浮遊)", pt: "Ilha (flutuante)", zh: "岛（悬浮）", tw: "動態島（懸浮）").to_string()), (1, t!("Вырез (у края)", "Notch (on the edge)", ja: "ノッチ (端に接する)", pt: "Entalhe (na borda)", zh: "刘海（贴边）", tw: "瀏海（貼齊邊緣）").to_string())];
+            let rests = [(0u32, t!("Тонкая черта", "A tiny line", tw: "細線").to_string()), (1, t!("Ничего", "Nothing", tw: "無").to_string()), (2, t!("Часы", "The clock", tw: "時鐘").to_string())];
             vec![
-                head(t!("Остров", "Island", ja: "アイランド", pt: "Ilha", zh: "岛")),
-                toggle(t!("Показывать вверху экрана", "Show at the top of the screen", ja: "画面上部に表示", pt: "Mostrar no topo da tela", zh: "在屏幕顶部显示"), crate::opt(Opt::Island) != 0, || {
+                head(t!("Остров", "Island", ja: "アイランド", pt: "Ilha", zh: "岛", tw: "動態島")),
+                toggle(t!("Показывать вверху экрана", "Show at the top of the screen", ja: "画面上部に表示", pt: "Mostrar no topo da tela", zh: "在屏幕顶部显示", tw: "顯示於螢幕頂端"), crate::opt(Opt::Island) != 0, || {
                     flip(Opt::Island);
                     island::update();
                 }),
-                choice(t!("Форма", "Shape", ja: "形", pt: "Forma", zh: "形状"), &shapes, crate::opt(Opt::IslandNotch), |v| {
+                choice(t!("Форма", "Shape", ja: "形", pt: "Forma", zh: "形状", tw: "形狀"), &shapes, crate::opt(Opt::IslandNotch), |v| {
                     crate::set_opt(Opt::IslandNotch, v);
                     island::update();
                 }),
-                choice(t!("В покое", "At rest"), &rests, crate::opt(Opt::IslandRest), |v| {
+                choice(t!("В покое", "At rest", tw: "待機時顯示"), &rests, crate::opt(Opt::IslandRest), |v| {
                     crate::set_opt(Opt::IslandRest, v);
                     island::update();
                 }),
-                toggle(t!("Показывать на миг: громкость, яркость, Caps Lock, устройство звука, зарядку, новую песню", "Show for a moment: volume, brightness, Caps Lock, sound output, charger, new track"), crate::opt(Opt::IslandQuiet) == 0, || {
+                toggle(t!("Показывать на миг: громкость, яркость, Caps Lock, устройство звука, зарядку, новую песню", "Show for a moment: volume, brightness, Caps Lock, sound output, charger, new track", tw: "暫時顯示：音量、亮度、Caps Lock、音訊輸出裝置、充電狀態、新曲目"), crate::opt(Opt::IslandQuiet) == 0, || {
                     flip(Opt::IslandQuiet);
                     island::update();
                 }),

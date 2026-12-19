@@ -46,12 +46,12 @@ pub(super) fn power_order() -> &'static [u8] {
 /// A power button's icon and what it is called.
 pub(super) fn power_face(p: u8) -> (&'static str, &'static str) {
     match p {
-        0 => ("\u{E72E}", t!("Заблокировать", "Lock", ja: "ロック", pt: "Bloquear", zh: "锁定")),
-        1 => ("\u{E708}", t!("Сон", "Sleep", ja: "スリープ", pt: "Suspender", zh: "睡眠")),
-        2 => ("\u{E777}", t!("Перезагрузка", "Restart", ja: "再起動", pt: "Reiniciar", zh: "重启")),
-        3 => ("\u{E7E8}", t!("Завершение работы", "Shut down", ja: "シャットダウン", pt: "Desligar", zh: "关机")),
+        0 => ("\u{E72E}", t!("Заблокировать", "Lock", ja: "ロック", pt: "Bloquear", zh: "锁定", tw: "鎖定")),
+        1 => ("\u{E708}", t!("Сон", "Sleep", ja: "スリープ", pt: "Suspender", zh: "睡眠", tw: "睡眠")),
+        2 => ("\u{E777}", t!("Перезагрузка", "Restart", ja: "再起動", pt: "Reiniciar", zh: "重启", tw: "重新啟動")),
+        3 => ("\u{E7E8}", t!("Завершение работы", "Shut down", ja: "シャットダウン", pt: "Desligar", zh: "关机", tw: "關機")),
         // Segoe Fluent's half-drawn power ring; the older icon font has no such glyph, so a clock there
-        _ => (if winrust_common::style::icon_face() == "Segoe Fluent Icons" { "\u{F83D}" } else { "\u{E823}" }, t!("Гибернация", "Hibernate", ja: "休止状態", pt: "Hibernar", zh: "休眠")),
+        _ => (if winrust_common::style::icon_face() == "Segoe Fluent Icons" { "\u{F83D}" } else { "\u{E823}" }, t!("Гибернация", "Hibernate", ja: "休止状態", pt: "Hibernar", zh: "休眠", tw: "休眠")),
     }
 }
 
@@ -289,7 +289,7 @@ unsafe fn app_menu_path_inner(hw: HWND, path: &str, app_idx: Option<usize>, x: i
 }
 
 pub(super) fn output_title() -> &'static str {
-    t!("Вывод звука", "Audio output", ja: "音声出力", pt: "Saída de áudio", zh: "音频输出")
+    t!("Вывод звука", "Audio output", ja: "音声出力", pt: "Saída de áudio", zh: "音频输出", tw: "音訊輸出")
 }
 
 pub(super) fn output_items(devices: &[winrust_common::audio::Dev]) -> Vec<MItem> {
@@ -310,7 +310,7 @@ pub(crate) unsafe fn output_menu(back: bool) {
     use winrust_common::audio;
     let devices = audio::devices(false);
     if devices.is_empty() {
-        let msg = t!("Нет доступных устройств вывода", "No audio outputs available", ja: "使用可能な出力デバイスがありません", pt: "Nenhuma saída disponível", zh: "没有可用的音频输出设备");
+        let msg = t!("Нет доступных устройств вывода", "No audio outputs available", ja: "使用可能な出力デバイスがありません", pt: "Nenhuma saída disponível", zh: "没有可用的音频输出设备", tw: "沒有可用的音訊輸出裝置");
         MessageBoxW(FH.get(), wide(msg).as_ptr(), wide(output_title()).as_ptr(), MB_OK | MB_ICONINFORMATION);
         return;
     }
@@ -323,7 +323,7 @@ pub(crate) unsafe fn output_menu(back: bool) {
         let Some(dev) = devices.get(i) else { return };
         let current = audio::default_device(false).and_then(|d| audio::dev_id(&d));
         if current.as_ref() != Some(&dev.id) && !audio::set_default(&dev.id) {
-            let msg = t!("Не удалось сменить устройство вывода", "Could not switch audio output", ja: "音声出力を切り替えられませんでした", pt: "Não foi possível trocar a saída de áudio", zh: "切换音频输出失败，请检查设备连接");
+            let msg = t!("Не удалось сменить устройство вывода", "Could not switch audio output", ja: "音声出力を切り替えられませんでした", pt: "Não foi possível trocar a saída de áudio", zh: "切换音频输出失败，请检查设备连接", tw: "無法切換音訊輸出裝置");
             MessageBoxW(null_mut(), wide(msg).as_ptr(), wide(output_title()).as_ptr(), MB_OK | MB_ICONWARNING);
         }
         if back {

@@ -54,11 +54,11 @@ pub fn answers(q: &str, mods: &[Mod], procs: impl FnOnce() -> Vec<(u32, String)>
     let ours = !cfg!(test) && std::env::var_os("ProgramFiles").is_some_and(|p| std::path::Path::new(&p).join(r"wintools\wintools.exe").is_file());
     let replaced = |c: &str| ["notepad", "calc", "regedit", "devmgmt.msc", "diskmgmt.msc", "eventvwr.msc"].contains(&c);
     let known = crate::run::KNOWN.iter().filter(|k| !(ours && replaced(k.0) && !k.0.starts_with(&ql))).filter(|k| {
-        let d = t!(k.1, k.2, ja: k.3, pt: k.4, zh: k.5).to_lowercase();
+        let d = winrust_common::tables::extra(k.2, t!(k.1, k.2, ja: k.3, pt: k.4, zh: k.5)).to_lowercase();
         d.contains(&ql) || k.2.to_lowercase().contains(&ql) || k.0.to_lowercase().starts_with(&ql)
     });
     for k in known.take(3) {
-        v.push(row(t!(k.1, k.2, ja: k.3, pt: k.4, zh: k.5), k.0, "\u{E756}", &format!("run:{}", k.0)));
+        v.push(row(winrust_common::tables::extra(k.2, t!(k.1, k.2, ja: k.3, pt: k.4, zh: k.5)), k.0, "\u{E756}", &format!("run:{}", k.0)));
     }
     v
 }
